@@ -1,0 +1,28 @@
+# Chain Route Compare
+
+> Free, MIT-licensed, static, zero-dependency web tool that compares live cross-chain bridge and same-chain swap quotes side by side: net output, USD value, fees, estimated arrival time, and savings of the best route versus the worst. No sign-up, no wallet connection.
+
+- Live tool: https://quixilver777.github.io/chain-route-compare/
+- Source (MIT): https://github.com/QuiXilver777/chain-route-compare
+
+## Coverage
+
+- Chains: Ethereum, Optimism, Polygon, Base, Arbitrum, Solana. Tokens: USDC, ETH (WETH on Polygon), SOL.
+- Quote sources (public, no API key): LI.FI, deBridge DLN, Relay, Across, CoW Swap, Jupiter, HelmSwap.
+- Every number comes from a live response in the visitor's browser; nothing is cached or hardcoded. Failed providers are listed as "No quote from ..." rather than filled in.
+- Quotes exclude gas paid from the user's wallet. LI.FI routes include LI.FI's fixed fee (0.25% on routes tested).
+
+## Use
+
+Open the page, or share a link such as:
+https://quixilver777.github.io/chain-route-compare/?fromChain=base&fromToken=USDC&toChain=arbitrum&toToken=USDC&amount=1000
+
+Develop locally: `npm test`, `npm run smoke`, `npm run serve`.
+
+## Disclosure
+
+HelmSwap rows link with a referral tag; HelmSwap pays the referrer 30%-50% of its own disclosed interface fee, at no extra cost to the trader. Routes are ranked only by live net output, never by referral status.
+
+## Related
+
+- Refer & Earn (instant Base USDC referral links for 6 developer kits, no sign-up): https://quixilver777.github.io/splitkit-verify/affiliates.html
