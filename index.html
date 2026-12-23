@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chain Route Compare — Live Cross-Chain Bridge & Swap Fee Comparator</title>
+  <meta name="description" content="Compare live cross-chain bridge and swap quotes for USDC, ETH and SOL across Ethereum, Base, Arbitrum, Optimism, Polygon and Solana. See net output, fees, ETA and savings vs the worst route. Free, no wallet connection." />
+  <meta name="keywords" content="bridge fee comparison, cross-chain bridge comparator, USDC bridge fees, Base to Arbitrum bridge, Solana bridge, swap fee comparison, LI.FI, deBridge, Relay, Across" />
+  <link rel="canonical" href="https://quixilver777.github.io/chain-route-compare/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Chain Route Compare — Live Bridge & Swap Fee Comparator" />
+  <meta property="og:description" content="Live quotes from LI.FI, deBridge, Relay, Across, CoW Swap, Jupiter and HelmSwap side by side. Free, no sign-up, no wallet connection." />
+  <meta property="og:url" content="https://quixilver777.github.io/chain-route-compare/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⇄</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Chain Route Compare",
+    "url": "https://quixilver777.github.io/chain-route-compare/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any (web browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Compare live cross-chain bridge and swap quotes across Ethereum, Base, Arbitrum, Optimism, Polygon and Solana."
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Chain Route Compare</h1>
+    <p class="tagline">Live cross-chain bridge &amp; swap quotes, side by side. No wallet connection, no sign-up.</p>
+  </header>
+
+  <aside class="disclosure" role="note" aria-label="Affiliate disclosure">
+    <strong>Affiliate disclosure:</strong> Some outbound links on this page (marked “referral link”) include a referral tag for the site owner. If you trade through one, the site owner may receive a share of that provider’s own fee, <strong>at no extra cost to you</strong>. Routes are always ranked only by the live net output quoted by each provider, never by referral status. All other links are neutral.
+  </aside>
+
+  <main>
+    <form id="form" autocomplete="off">
+      <div class="leg">
+        <label>From chain<select id="fromChain"></select></label>
+        <label>You send<select id="fromToken"></select></label>
+      </div>
+      <button type="button" id="swap" class="swap" title="Swap direction" aria-label="Swap direction">⇄</button>
+      <div class="leg">
+        <label>To chain<select id="toChain"></select></label>
+        <label>You receive<select id="toToken"></select></label>
+      </div>
+      <label class="amt">Amount<input id="amount" inputmode="decimal" value="1000" /></label>
+      <button type="submit" id="go" class="btn">Compare live quotes</button>
+    </form>
+
+    <div class="presets" aria-label="Quick comparisons">
+      <span class="muted small">Try:</span>
+      <button type="button" data-preset="base,USDC,arbitrum,USDC,1000">1,000 USDC Base → Arbitrum</button>
+      <button type="button" data-preset="ethereum,ETH,base,ETH,1">1 ETH Ethereum → Base</button>
+      <button type="button" data-preset="base,USDC,solana,USDC,500">500 USDC Base → Solana</button>
+      <button type="button" data-preset="solana,SOL,solana,USDC,10">10 SOL → USDC on Solana</button>
+      <button type="button" data-preset="base,ETH,base,USDC,1">1 ETH → USDC on Base</button>
+    </div>
+
+    <p id="status" role="status" aria-live="polite"></p>
+    <p id="summary"></p>
+
+    <div id="tableWrap" class="tableWrap" hidden>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Route</th><th>Net output</th><th>Output (USD)</th><th>Fees</th><th>Est. time</th><th>vs best</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="results"></tbody>
+      </table>
+    </div>
+    <div id="errors"></div>
+
+    <section class="notes">
+      <h2>How it works</h2>
+      <ul>
+        <li>Quotes are requested live from each provider’s public API in your browser every time you compare. Nothing is cached or hardcoded.</li>
+        <li>Cross-chain pairs query LI.FI (which itself aggregates many bridges), deBridge DLN, Relay, and Across (same-asset EVM routes).</li>
+        <li>Same-chain swaps query LI.FI, Relay, CoW Swap (Ethereum, Base, Arbitrum, Polygon), Jupiter (Solana) and HelmSwap (Solana, Base, Ethereum).</li>
+        <li>“Net output” is the amount the provider’s quote says you receive. Quotes exclude the network gas you pay from your own wallet to submit the transaction, and prices move, so re-check on the provider’s site before signing.</li>
+        <li>LI.FI routes are quoted through the LI.FI API, which adds LI.FI’s fixed fee; the Jumper app built on LI.FI may price differently.</li>
+        <li>Not financial advice. Always verify the destination address and chain in your wallet.</li>
+      </ul>
+      <p class="muted small">Open source (MIT): <a href="https://github.com/QuiXilver777/chain-route-compare" rel="noopener">github.com/QuiXilver777/chain-route-compare</a></p>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

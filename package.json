@@ -1,0 +1,16 @@
+{
+  "name": "chain-route-compare",
+  "version": "1.0.0",
+  "description": "Free live cross-chain bridge & swap fee comparator (LI.FI, deBridge, Relay, Across, CoW Swap, Jupiter, HelmSwap). Static site, zero dependencies.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "smoke": "node scripts/live-smoke.mjs",
+    "serve": "python3 -m http.server 8080"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
